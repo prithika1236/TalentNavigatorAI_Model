@@ -81,9 +81,6 @@ The agents are logical, modular components with independent inputs and outputs. 
 - Designed a pandas-powered role matching engine using local CSV data and skill-overlap scoring across 10 career paths in analytics, data, AI, and software engineering.
 - Developed a professional Bootstrap dashboard to present detected skills, ranked role recommendations, match percentages, missing skills, and personalized development plans.
 
-## LinkedIn Project Description
-
-I built TalentNavigator AI, an offline Career Mobility & Skill Gap Agent using Python, Flask, pandas, Bootstrap, and PDF resume parsing. The system uses a multi-agent architecture where each agent performs a specialized task: extracting skills from resumes, matching users to career roles, analyzing missing skills, and generating a 30-day learning roadmap. The project avoids external LLM APIs and paid services, making it fully reproducible with local Python logic and CSV-based talent intelligence data.
 
 ## Why This Qualifies As Multi-Agent AI Without External LLM APIs
 
