@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TalentNavigator AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <p class="eyebrow">Offline Multi-Agent Career Intelligence</p>
+                        <h1>TalentNavigator AI</h1>
+                        <p class="lead">Career Mobility & Skill Gap Agent that analyzes a PDF resume, detects skills, ranks roles, and builds a targeted 30-day learning plan without external LLM APIs.</p>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="upload-panel">
+                            <h2>Upload Resume</h2>
+                            {% with messages = get_flashed_messages() %}
+                                {% if messages %}
+                                    <div class="alert alert-warning" role="alert">
+                                        {{ messages[0] }}
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                            <form action="{{ url_for('analyze_resume') }}" method="post" enctype="multipart/form-data">
+                                <label for="resume" class="form-label">PDF Resume</label>
+                                <input class="form-control form-control-lg" type="file" id="resume" name="resume" accept=".pdf" required>
+                                <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">Analyze Resume</button>
+                            </form>
+                            <p class="privacy-note">Runs locally with rule-based agents, CSV role data, and PDF text extraction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container agent-flow">
+            <div class="flow-card">
+                <span>Agent 1</span>
+                <strong>Skill Extraction</strong>
+            </div>
+            <div class="flow-card">
+                <span>Agent 2</span>
+                <strong>Role Matching</strong>
+            </div>
+            <div class="flow-card">
+                <span>Agent 3</span>
+                <strong>Skill Gap</strong>
+            </div>
+            <div class="flow-card">
+                <span>Agent 4</span>
+                <strong>Learning Roadmap</strong>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

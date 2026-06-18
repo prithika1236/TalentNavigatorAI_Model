@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TalentNavigator AI Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="results-body">
+    <nav class="navbar navbar-expand-lg navbar-dark top-nav">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">TalentNavigator AI</a>
+            <a class="btn btn-outline-light btn-sm" href="{{ url_for('index') }}">Analyze Another Resume</a>
+        </div>
+    </nav>
+
+    <main class="container dashboard">
+        <section class="dashboard-header">
+            <div>
+                <p class="eyebrow">Agent Pipeline Output</p>
+                <h1>Career Mobility Dashboard</h1>
+            </div>
+            {% if best_role %}
+                <div class="best-role">
+                    <span>Best Match</span>
+                    <strong>{{ best_role.role }}</strong>
+                    <em>{{ best_role.match_percentage }}%</em>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="row g-4">
+            <div class="col-lg-5">
+                <div class="dashboard-card">
+                    <h2>Resume Text Summary</h2>
+                    <p>{{ resume_summary }}</p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="dashboard-card">
+                    <h2>Resume Skills Found</h2>
+                    {% if extracted_skills %}
+                        <div class="skill-list">
+                            {% for skill in extracted_skills %}
+                                <span class="skill-pill">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>No predefined skills were detected. Add more explicit technical keywords to the resume and try again.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-card mt-4">
+            <div class="section-heading">
+                <h2>Top 3 Recommended Roles</h2>
+                <span>Ranked by required-skill overlap</span>
+            </div>
+            <div class="row g-3">
+                {% for role in top_roles %}
+                    <div class="col-lg-4">
+                        <article class="role-card">
+                            <div class="score-circle">{{ role.match_percentage }}%</div>
+                            <h3>{{ role.role }}</h3>
+                            <p>{{ role.career_description }}</p>
+                            <h4>Matching Skills</h4>
+                            <div class="compact-tags">
+                                {% for skill in role.matching_skills %}
+                                    <span>{{ skill }}</span>
+                                {% else %}
+                                    <span>None yet</span>
+                                {% endfor %}
+                            </div>
+                            <h4>Missing Skills</h4>
+                            <div class="compact-tags missing">
+                                {% for skill in role.missing_skills %}
+                                    <span>{{ skill }}</span>
+                                {% else %}
+                                    <span>No major gaps</span>
+                                {% endfor %}
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="dashboard-card mt-4">
+            <div class="section-heading">
+                <h2>All Role Match Scores</h2>
+                <span>Full ranking from Agent 2</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Role</th>
+                            <th>Match</th>
+                            <th>Matched Skills</th>
+                            <th>Missing Skills</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for role in ranked_roles %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ role.role }}</td>
+                                <td>
+                                    <div class="progress" role="progressbar" aria-label="{{ role.role }} match score" aria-valuenow="{{ role.match_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar" style="width: {{ role.match_percentage }}%">{{ role.match_percentage }}%</div>
+                                    </div>
+                                </td>
+                                <td>{{ role.matching_skills | join(", ") if role.matching_skills else "None" }}</td>
+                                <td>{{ role.missing_skills | join(", ") if role.missing_skills else "None" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-card mt-4 mb-5">
+            <div class="section-heading">
+                <h2>30-Day Learning Plan</h2>
+                {% if best_role %}
+                    <span>Personalized for {{ best_role.role }}</span>
+                {% endif %}
+            </div>
+            <div class="row g-3">
+                {% for week, tasks in roadmap.items() %}
+                    <div class="col-md-6 col-xl-3">
+                        <div class="week-card">
+                            <h3>{{ week }}</h3>
+                            <ul>
+                                {% for task in tasks %}
+                                    <li>{{ task }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
