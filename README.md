@@ -29,42 +29,6 @@ TalentNavigatorAI/
 └── uploads/
 ```
 
-## Setup Instructions
-
-1. Open a terminal inside the `TalentNavigatorAI` folder.
-
-2. Create and activate a virtual environment.
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-On macOS or Linux:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-3. Install dependencies.
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Run the Flask app.
-
-```bash
-python app.py
-```
-
-5. Open the local app in your browser.
-
-```text
-http://127.0.0.1:5000
-```
-
 ## How The Multi-Agent Pipeline Works
 
 1. Skill Extraction Agent receives resume text and returns detected skills.
